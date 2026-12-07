@@ -4446,6 +4446,7 @@ const initVideos = () => {
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
+    v.setAttribute('webkit-playsinline', '');
 
     const wrap = v.closest('.vid-wrap') || v.parentElement;
     let loader = wrap.querySelector('.vid-loader');
@@ -4466,8 +4467,19 @@ const initVideos = () => {
     const pctEl = loader?.querySelector('.vid-pct');
     const ringEl = loader?.querySelector('.vid-ring-fg');
 
+    let inView = false;
     let shownPct = 0;
     let rampTimer = null;
+    let showDelay = null;
+    let hideTimer = null;
+    let watchdog = null;
+
+    const clearTimers = () => {
+      if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
+      if (showDelay) { clearTimeout(showDelay); showDelay = null; }
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+    };
 
     const getBufferedPct = () => {
       try {
@@ -4485,66 +4497,112 @@ const initVideos = () => {
       if (ringEl) ringEl.style.strokeDashoffset = (C * (1 - shownPct / 100)).toFixed(2);
     };
 
+    const hideLoaderNow = (instant = false) => {
+      clearTimers();
+      if (!loader) return;
+      if (!loader.classList.contains('show')) return;
+      if (instant) {
+        loader.classList.remove('show');
+        return;
+      }
+      setPct(100);
+      hideTimer = setTimeout(() => {
+        loader.classList.remove('show');
+        hideTimer = null;
+      }, 140);
+    };
+
     const showLoader = () => {
-      if (!loader) return;
-      loader.classList.add('show');
-      if (!rampTimer) {
-        rampTimer = setInterval(() => {
-          const real = getBufferedPct();
-          if (real > shownPct) setPct(real);
-          else if (shownPct < 88) setPct(shownPct + 4);
-        }, 180);
+      if (!loader || !inView || v.readyState >= 2) return;
+      if (loader.classList.contains('show') || showDelay) return;
+      showDelay = setTimeout(() => {
+        showDelay = null;
+        if (!inView || v.readyState >= 2) return;
+        loader.classList.add('show');
+        if (!rampTimer) {
+          rampTimer = setInterval(() => {
+            if (!inView || v.readyState >= 2) { hideLoaderNow(false); return; }
+            const real = getBufferedPct();
+            if (real >= 99) { hideLoaderNow(false); return; }
+            if (real > shownPct) setPct(real);
+            else if (shownPct < 88) setPct(shownPct + 4);
+          }, 180);
+        }
+        if (!watchdog) {
+          watchdog = setTimeout(() => { hideLoaderNow(true); attemptPlay(); }, 6000);
+        }
+      }, 120);
+    };
+
+    const attemptPlay = () => {
+      if (!inView) return;
+      const p = v.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (v.readyState >= 2) hideLoaderNow(false);
+        }).catch(() => {
+          if (v.readyState >= 2) hideLoaderNow(true);
+        });
       }
     };
 
-    const hideLoader = () => {
-      if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
-      if (!loader) return;
-      if (loader.classList.contains('show')) {
-        setPct(100);
-        setTimeout(() => loader.classList.remove('show'), 180);
-      }
+    const onReady = () => {
+      hideLoaderNow(false);
+      if (inView && v.paused) attemptPlay();
     };
 
-    const updateProgress = () => {
+    const onProgress = () => {
       const real = getBufferedPct();
       if (real > 0) setPct(real);
-      if (v.readyState >= 3) hideLoader();
+      if (v.readyState >= 2 || real >= 99) onReady();
     };
 
-    v.addEventListener('loadstart', () => { if (v.readyState < 3) showLoader(); });
-    v.addEventListener('waiting', () => { if (v.readyState < 3) showLoader(); });
-    v.addEventListener('progress', updateProgress);
-    v.addEventListener('loadedmetadata', updateProgress);
-    v.addEventListener('canplay', hideLoader);
-    v.addEventListener('playing', hideLoader);
-    v.addEventListener('error', hideLoader);
+    v.addEventListener('waiting', () => { if (inView && v.readyState < 2) showLoader(); });
+    v.addEventListener('progress', onProgress);
+    v.addEventListener('loadedmetadata', onProgress);
+    v.addEventListener('loadeddata', onReady);
+    v.addEventListener('canplay', onReady);
+    v.addEventListener('canplaythrough', onReady);
+    v.addEventListener('playing', () => hideLoaderNow(true));
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 0) hideLoaderNow(true); });
+    v.addEventListener('error', () => hideLoaderNow(true));
 
-    v.setAttribute('webkit-playsinline', '');
-    const tryPlay = () => {
+    const hydrateAndPlay = () => {
+      inView = true;
       const lazySrc = v.querySelector('source[data-src]');
       if (lazySrc) {
-        lazySrc.setAttribute('src', lazySrc.getAttribute('data-src'));
+        const url = lazySrc.getAttribute('data-src');
         lazySrc.removeAttribute('data-src');
+        lazySrc.setAttribute('src', url);
+        v.src = url;
         v.preload = 'auto';
+        showLoader();
         v.load();
+        return; // loadeddata / canplay will cleanly trigger attemptPlay() without AbortError
       }
-      if (v.readyState < 3) showLoader();
-      if (v.preload !== 'auto') v.preload = 'auto';
-      v.play().then(() => { if (v.readyState >= 3) hideLoader(); }).catch(() => { hideLoader(); });
+      if (v.readyState < 2) {
+        showLoader();
+        if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); return; }
+      }
+      attemptPlay();
     };
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) tryPlay();
-          else { if (!v.paused) v.pause(); if (rampTimer) { clearInterval(rampTimer); rampTimer = null; } }
+          if (en.isIntersecting) {
+            hydrateAndPlay();
+          } else {
+            inView = false;
+            hideLoaderNow(true);
+            if (!v.paused) v.pause();
+          }
         });
       }, { rootMargin: '260px' });
       io.observe(v);
       (window.__vidIOs = window.__vidIOs || []).push(io);
     } else {
-      tryPlay();
+      hydrateAndPlay();
     }
   });
 };
