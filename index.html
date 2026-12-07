@@ -3101,7 +3101,7 @@ const viewHome = () => `
         <span class="corner-arrow" aria-hidden="true"><svg class="ic-arr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></span>
         <div class="cov-a-frame">
           <div class="vid-wrap"><video class="cov-vid" loop muted playsinline webkit-playsinline preload="none" poster="assets/cases/admin/admin-interface-poster.webp" aria-label="Интерактивный прототип обновлённой панели управления Эквио">
-            <source data-src="assets/cases/admin/admin-interface-hd-opt.mp4" type="video/mp4"/>
+            <source data-src="assets/cases/admin/admin-interface-hd-opt.mp4?v=2" type="video/mp4"/>
           </video></div>
         </div>
       </div>
@@ -3120,7 +3120,7 @@ const viewHome = () => `
         <span class="corner-arrow" aria-hidden="true"><svg class="ic-arr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></span>
         <div class="cov-ds-frame">
           <div class="vid-wrap"><video class="cov-vid" loop muted playsinline webkit-playsinline preload="none" poster="assets/cases/ds/wolfkit-poster.webp" aria-label="Обзор компонентов дизайн-системы WolfKit в Figma">
-            <source data-src="assets/cases/ds/wolfkit-preview-opt.mp4" type="video/mp4"/>
+            <source data-src="assets/cases/ds/wolfkit-preview-opt.mp4?v=2" type="video/mp4"/>
           </video></div>
         </div>
       </div>
@@ -3849,7 +3849,7 @@ const viewAdmin = () => `
           </div>
           <div class="real-screen">
             <div class="vid-wrap"><video class="case-vid" loop muted playsinline webkit-playsinline controls preload="none" poster="assets/cases/admin/admin-interface-poster.webp" aria-label="Интерактивный прототип обновлённого интерфейса панели управления и сгруппированных настроек программы">
-              <source data-src="assets/cases/admin/admin-interface-hd-opt.mp4" type="video/mp4"/>
+              <source data-src="assets/cases/admin/admin-interface-hd-opt.mp4?v=2" type="video/mp4"/>
             </video></div>
           </div>
           <div class="guide-strip">
@@ -3951,7 +3951,7 @@ const viewDS = () => `
     <div class="cover cover-ds">
       <div class="cov-ds-frame">
         <div class="vid-wrap"><video class="cov-vid" loop muted playsinline webkit-playsinline preload="none" poster="assets/cases/ds/wolfkit-poster.webp" aria-label="Обзор компонентов дизайн-системы WolfKit в Figma">
-          <source data-src="assets/cases/ds/wolfkit-preview-opt.mp4" type="video/mp4"/>
+          <source data-src="assets/cases/ds/wolfkit-preview-opt.mp4?v=2" type="video/mp4"/>
         </video></div>
       </div>
     </div>
@@ -4441,131 +4441,26 @@ const initProgressiveImages = (root) => {
 
 const initVideos = () => {
   if (window.__vidIOs) { window.__vidIOs.forEach(o => o.disconnect()); window.__vidIOs = []; }
-  const C = 62.83;
   viewEl.querySelectorAll('video').forEach((v) => {
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
     v.setAttribute('webkit-playsinline', '');
 
-    const wrap = v.closest('.vid-wrap') || v.parentElement;
-    let loader = wrap.querySelector('.vid-loader');
-    if (!loader && wrap.classList.contains('vid-wrap')) {
-      loader = document.createElement('div');
-      loader.className = 'vid-loader';
-      loader.setAttribute('aria-live', 'polite');
-      loader.innerHTML = `
-        <div class="vid-pill">
-          <svg class="vid-ring" viewBox="0 0 24 24" aria-hidden="true">
-            <circle class="vid-ring-bg" cx="12" cy="12" r="10"/>
-            <circle class="vid-ring-fg" cx="12" cy="12" r="10"/>
-          </svg>
-          <span class="vid-pct">Загрузка · 0%</span>
-        </div>`;
-      wrap.appendChild(loader);
-    }
-    const pctEl = loader?.querySelector('.vid-pct');
-    const ringEl = loader?.querySelector('.vid-ring-fg');
-
     let inView = false;
-    let shownPct = 0;
-    let rampTimer = null;
-    let showDelay = null;
-    let hideTimer = null;
-    let watchdog = null;
-
-    const clearTimers = () => {
-      if (rampTimer) { clearInterval(rampTimer); rampTimer = null; }
-      if (showDelay) { clearTimeout(showDelay); showDelay = null; }
-      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
-      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
-    };
-
-    const getBufferedPct = () => {
-      try {
-        if (!v.duration || !isFinite(v.duration) || v.duration <= 0) return 0;
-        if (!v.buffered || v.buffered.length === 0) return 0;
-        const end = v.buffered.end(v.buffered.length - 1);
-        return (end / v.duration) * 100;
-      } catch { return 0; }
-    };
-
-    const setPct = (p) => {
-      const clamped = Math.max(0, Math.min(100, Math.round(p)));
-      shownPct = Math.max(shownPct, clamped);
-      if (pctEl) pctEl.textContent = `Загрузка · ${shownPct}%`;
-      if (ringEl) ringEl.style.strokeDashoffset = (C * (1 - shownPct / 100)).toFixed(2);
-    };
-
-    const hideLoaderNow = (instant = false) => {
-      clearTimers();
-      if (!loader) return;
-      if (!loader.classList.contains('show')) return;
-      if (instant) {
-        loader.classList.remove('show');
-        return;
-      }
-      setPct(100);
-      hideTimer = setTimeout(() => {
-        loader.classList.remove('show');
-        hideTimer = null;
-      }, 140);
-    };
-
-    const showLoader = () => {
-      if (!loader || !inView || v.readyState >= 2) return;
-      if (loader.classList.contains('show') || showDelay) return;
-      showDelay = setTimeout(() => {
-        showDelay = null;
-        if (!inView || v.readyState >= 2) return;
-        loader.classList.add('show');
-        if (!rampTimer) {
-          rampTimer = setInterval(() => {
-            if (!inView || v.readyState >= 2) { hideLoaderNow(false); return; }
-            const real = getBufferedPct();
-            if (real >= 99) { hideLoaderNow(false); return; }
-            if (real > shownPct) setPct(real);
-            else if (shownPct < 88) setPct(shownPct + 4);
-          }, 180);
-        }
-        if (!watchdog) {
-          watchdog = setTimeout(() => { hideLoaderNow(true); attemptPlay(); }, 6000);
-        }
-      }, 120);
-    };
 
     const attemptPlay = () => {
       if (!inView) return;
       const p = v.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          if (v.readyState >= 2) hideLoaderNow(false);
-        }).catch(() => {
-          if (v.readyState >= 2) hideLoaderNow(true);
-        });
-      }
+      if (p && typeof p.catch === 'function') p.catch(() => {});
     };
 
     const onReady = () => {
-      hideLoaderNow(false);
       if (inView && v.paused) attemptPlay();
     };
 
-    const onProgress = () => {
-      const real = getBufferedPct();
-      if (real > 0) setPct(real);
-      if (v.readyState >= 2 || real >= 99) onReady();
-    };
-
-    v.addEventListener('waiting', () => { if (inView && v.readyState < 2) showLoader(); });
-    v.addEventListener('progress', onProgress);
-    v.addEventListener('loadedmetadata', onProgress);
     v.addEventListener('loadeddata', onReady);
     v.addEventListener('canplay', onReady);
-    v.addEventListener('canplaythrough', onReady);
-    v.addEventListener('playing', () => hideLoaderNow(true));
-    v.addEventListener('timeupdate', () => { if (v.currentTime > 0) hideLoaderNow(true); });
-    v.addEventListener('error', () => hideLoaderNow(true));
 
     const hydrateAndPlay = () => {
       inView = true;
@@ -4576,13 +4471,8 @@ const initVideos = () => {
         lazySrc.setAttribute('src', url);
         v.src = url;
         v.preload = 'auto';
-        showLoader();
         v.load();
-        return; // loadeddata / canplay will cleanly trigger attemptPlay() without AbortError
-      }
-      if (v.readyState < 2) {
-        showLoader();
-        if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); return; }
+        return;
       }
       attemptPlay();
     };
@@ -4590,15 +4480,10 @@ const initVideos = () => {
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) {
-            hydrateAndPlay();
-          } else {
-            inView = false;
-            hideLoaderNow(true);
-            if (!v.paused) v.pause();
-          }
+          if (en.isIntersecting) hydrateAndPlay();
+          else { inView = false; if (!v.paused) v.pause(); }
         });
-      }, { rootMargin: '260px' });
+      }, { rootMargin: '500px' });
       io.observe(v);
       (window.__vidIOs = window.__vidIOs || []).push(io);
     } else {
