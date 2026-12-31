@@ -2749,17 +2749,7 @@ const sideHome = () => `
   <div class="bio">
     <img class="avatar" src="assets/anton-avatar.webp" alt="Антон Бузулуцкий" width="60" height="60" loading="eager" decoding="sync" fetchpriority="high"/>
     <h1 class="person-name">Антон Бузулуцкий</h1>
-    <p class="bio-text">Продуктовый дизайнер с опытом 11 лет. Проектирую сложные B2B SaaS, EdTech и HRTech-продукты (white-label), редизайны и дизайн-системы.</p>
-    <div class="meta-plain">
-      <div class="meta-grp">
-        <span class="meta-lbl">Платформы</span>
-        <span class="meta-val">iOS, Android, веб, панель управления</span>
-      </div>
-      <div class="meta-grp">
-        <span class="meta-lbl">Формат и почта</span>
-        <span class="meta-val">Удалённо (МСК) · <a href="mailto:abvinchi@gmail.com" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(243,244,246,.32);text-underline-offset:3px">abvinchi@gmail.com</a></span>
-      </div>
-    </div>
+    <p class="bio-text">Продуктовый дизайнер, 11 лет опыта. Сложные B2B-продукты, редизайны и дизайн-системы.</p>
   </div>
 
   <section class="exp" aria-label="Опыт работы">
@@ -3045,7 +3035,7 @@ const viewHome = () => `
       </div>
       <span class="ctx-stat">500+ корпоративных клиентов · 5 млн+ аккаунтов</span>
     </div>
-    <p>B2B SaaS-платформа для обучения, оценки и мотивации сотрудников. Вырос здесь из продуктового дизайнера в дизайн-лида, вёл команду до 5 дизайнеров: отвечал за обучение и траектории, полевые проверки, профиль, календарь и общую дизайн-систему с Design QA компонентов, формировал стартовую UX-архитектуру планов развития (ИПР).</p>
+    <p>B2B-платформа для обучения и оценки сотрудников. За 8 лет вырос от продуктового дизайнера до дизайн-лида команды до 5 человек — ниже ключевые кейсы.</p>
   </section>
 
   <!-- 01: TASKS & AUDITS -->
@@ -3337,7 +3327,6 @@ const viewTasks = () => `
     <div class="pts">
       <div class="pt"><i></i><span><b>100+ компаний</b> используют платный модуль «Задания»: в МегаФон Драйв фотоотчёты из регионов собирают за сутки, в Фора-Банке ушли от пересылки скриншотов и Word-файлов, а в ADAMAS встроили 43 практических задания в программу стажировки.</span></div>
       <div class="pt"><i></i><span><b>Выделили продукт «Аудиты»:</b> запустили проверки в приложении и вебе с весами, проходными баллами и разбивкой по секциям.</span></div>
-      <div class="pt"><i></i><span><b>Ограничения и метрики:</b> клиенты работают в закрытом B2B-контуре без общей продуктовой аналитики. Эффект подтверждён коммерческим внедрением и операционной обратной связью; на открытом продукте отслеживал бы долю отчётов, принятых без возврата на доработку, время заполнения формы и долю успешно дошедших офлайн-черновиков.</span></div>
     </div>
   </section>
 
@@ -3563,8 +3552,7 @@ const viewWeb = () => `
       <div class="pt"><i></i><span><b>Перевели 14 разделов веба на текущем API:</b> обновили интерфейс без переписывания бэкенда и сохранили брендинг 500+ корпоративных порталов.</span></div>
       <div class="pt"><i></i><span><b>Доработку профиля профинансировал клиент:</b> объединение пяти разделов давно просили компании, а конструктор прав видимости и сводку заказал и оплатил крупный ритейлер.</span></div>
       <div class="pt"><i></i><span><b>Общая дизайн-система</b> стала базой для новых разделов платформы и отдельного продукта ИПР.</span></div>
-      <div class="pt"><i></i><span><b>Пострелиз без отката архитектуры:</b> после запуска собрали живой фидбэк привыкших к старой версии клиентов и быстро закрыли критичные замечания (сворачивание меню, переключение «Лента / Почта» на фронте, прямой старт SCORM), сохранив новую структуру.</span></div>
-      <div class="pt"><i></i><span><b>Ограничения и метрики:</b> в закрытом B2B-контуре не ведётся единая веб-аналитика по порталам клиентов. На открытом продукте проверял бы время поиска нужного курса, долю завершённых сессий на мобильном адаптиве и частоту обращений в поддержку по навигации.</span></div>
+      <div class="pt"><i></i><span><b>Пострелиз без отката архитектуры:</b> после запуска быстро закрыли критичные замечания клиентов (сворачивание меню, переключение «Лента / Почта» на фронте, прямой старт SCORM), сохранив новую структуру.</span></div>
     </div>
   </section>
 
@@ -3800,18 +3788,6 @@ const viewAdmin = () => `
           </div>
         </div>
       </div>
-
-      <div class="stage">
-        <div class="story-beat">
-          <div class="story-beat-head">
-            <div class="wf-block-top" style="margin-bottom:2px"><span class="cmp-tag old">ТЕКУЩИЙ ВИД · НАСТРОЙКИ ПРОГРАММЫ</span></div>
-            <p>Длинная однородная форма на белом фоне без разделения на блоки.</p>
-          </div>
-          <div class="real-screen">
-            <img class="zoomable" src="assets/cases/admin/current-program.webp" data-zoom="assets/cases/admin/current-program.webp" alt="Старая панель управления Эквио: страница настроек программы до редизайна" width="1600" height="1004" loading="lazy" decoding="async"/>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -3901,42 +3877,28 @@ const viewAdmin = () => `
   </section>
 
   <section class="case-sec">
-    <h2><span class="sec-n">04</span>Что вышло в продакшен: новая главная панели управления</h2>
-    <p class="prose">Проверенный на прототипах визуальный язык пошёл в продакшен на обновлённой главной панели управления: вместо разрозненных таблиц с пустыми блоками администраторы получили 5 рабочих виджетов (MAU/WAU/DAU, прогресс программ, посещаемость мероприятий, очереди на проверку) и настраиваемую палитру быстрых действий по <code>⌘ + K</code> с безопасным переключением в старую версию.</p>
+    <h2><span class="sec-n">04</span>Что вышло в продакшен: новая главная</h2>
+    <p class="prose">Проверенный визуальный язык лёг в основу обновлённой главной панели управления: 5 виджетов (MAU/WAU/DAU, прогресс программ, посещаемость, очереди на проверку) и палитра быстрых действий по <code>⌘ + K</code>.</p>
 
     <div class="case-stack">
       <div class="stage">
-        <div class="story-beat">
-          <div class="story-beat-head">
-            <div class="wf-block-top" style="margin-bottom:2px"><span class="cmp-tag old">БЫЛО · СТАРАЯ ГЛАВНАЯ</span></div>
-            <p>Шесть однотипных табличных блоков с обрезанными колонками — без графиков активности и без быстрых действий.</p>
+        <div class="sw-box" data-sw>
+          <div class="sw-bar" role="tablist" aria-label="Новая главная панели управления Эквио">
+            <button class="sw-btn on" type="button" role="tab" aria-selected="true" data-sw-btn="0" data-sw-desc="Быстрые действия сверху, графики активности MAU/WAU/DAU, списки на проверку и аналитика по программам.">Новая главная</button>
+            <button class="sw-btn" type="button" role="tab" aria-selected="false" data-sw-btn="1" data-sw-desc="Поиск по 26 действиям с клавиатурной навигацией и настройкой закреплённых кнопок на главной.">Быстрые действия · ⌘ + K</button>
           </div>
-          <div class="real-screen">
-            <img class="zoomable" src="assets/cases/admin/home-old-replica.webp" data-zoom="assets/cases/admin/home-old-replica.webp" alt="Старая главная панели управления Эквио: разрозненные таблицы с обрезанными колонками" width="2400" height="1500" loading="lazy" decoding="async"/>
-          </div>
-        </div>
-      </div>
+          <p class="sw-desc" data-sw-desc-el>Быстрые действия сверху, графики активности MAU/WAU/DAU, списки на проверку и аналитика по программам.</p>
 
-      <div class="stage">
-        <div class="story-beat">
-          <div class="story-beat-head">
-            <div class="wf-block-top" style="margin-bottom:2px"><span class="cmp-tag new">СТАЛО · РЕЛИЗ НОВОЙ ГЛАВНОЙ</span></div>
-            <p>Быстрые действия сверху, график активности MAU/WAU/DAU, списки задач на проверку и диаграммы прогресса по программам и мероприятиям.</p>
+          <div class="sw-pane on" data-sw-pane="0">
+            <div class="real-screen">
+              <img class="zoomable" src="assets/cases/admin/home-new.webp" data-zoom="assets/cases/admin/home-new.webp" alt="Новая главная панели управления Эквио в продакшене: быстрые действия, графики MAU/WAU/DAU, очереди на проверку и аналитика" width="2400" height="2554" loading="lazy" decoding="async"/>
+            </div>
           </div>
-          <div class="real-screen">
-            <img class="zoomable" src="assets/cases/admin/home-new.webp" data-zoom="assets/cases/admin/home-new.webp" alt="Новая главная панели управления Эквио в продакшене: быстрые действия, графики MAU/WAU/DAU, очереди на проверку и аналитика" width="2400" height="2554" loading="lazy" decoding="async"/>
-          </div>
-        </div>
-      </div>
 
-      <div class="stage">
-        <div class="story-beat">
-          <div class="story-beat-head">
-            <div class="wf-block-top" style="margin-bottom:2px"><span class="cmp-tag new">БЫСТРЫЕ ДЕЙСТВИЯ · ⌘ + K</span></div>
-            <p>Поиск по 26 действиям с клавиатурной навигацией и настройкой, какие кнопки закрепить на главной странице.</p>
-          </div>
-          <div class="real-screen">
-            <img class="zoomable" src="assets/cases/admin/home-cmdk.webp" data-zoom="assets/cases/admin/home-cmdk.webp" alt="Палитра быстрых действий по Cmd+K в новой главной панели управления Эквио" width="2400" height="1500" loading="lazy" decoding="async"/>
+          <div class="sw-pane" data-sw-pane="1">
+            <div class="real-screen">
+              <img class="zoomable" src="assets/cases/admin/home-cmdk.webp" data-zoom="assets/cases/admin/home-cmdk.webp" alt="Палитра быстрых действий по Cmd+K в новой главной панели управления Эквио" width="2400" height="1500" loading="lazy" decoding="async"/>
+            </div>
           </div>
         </div>
       </div>
