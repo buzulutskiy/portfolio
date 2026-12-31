@@ -2731,9 +2731,9 @@
 const CASES = [
   { id: 'tasks', num: '01', name: 'Задания и аудиты' },
   { id: 'web',   num: '02', name: 'Редизайн веба и профиль' },
-  { id: 'paths', num: '03', name: 'Траектории обучения' },
-  { id: 'admin', num: '04', name: 'Редизайн панели управления' },
-  { id: 'ds',    num: '05', name: 'Дизайн-система WolfKit' }
+  { id: 'admin', num: '03', name: 'Панель управления (ИИ-прототипы)' },
+  { id: 'ds',    num: '04', name: 'Дизайн-система WolfKit' },
+  { id: 'paths', num: '05', name: 'Траектории обучения' }
 ];
 
 const ctaPairHTML = `
@@ -3071,23 +3071,7 @@ const viewHome = () => `
     </a>
   </article>
 
-  <!-- 03: TRAJECTORIES (REAL LEARNING PATH PAGE COVER) -->
-  <article class="home-case">
-    <a class="home-case-link" href="#paths">
-      <div class="cover cover-ekvio">
-        <span class="corner-arrow" aria-hidden="true"><svg class="ic-arr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></span>
-        <img class="ek-web" src="assets/cases/paths/paths-adapt-1440-hq.webp" alt="Страница траектории обучения Эквио: обложка, описание, кнопка старта и список программ обучения" width="1280" height="768" loading="lazy" decoding="async"/>
-      </div>
-      <div class="eyebrow">
-        <span class="eyebrow-left"><span class="eyebrow-idx">03</span><span>Эквио · панель управления, веб, iOS, Android</span></span>
-        <span>Смешанное обучение</span>
-      </div>
-      <h2 class="card-h">Траектории обучения: курсы, практика и встречи в одном маршруте</h2>
-      <p class="prose">Перевёл конструктор с громоздкой блок-схемы на простую таблицу, продумал режимы прохождения и объединил в одном маршруте курсы, вебинары, задания и аудиты.</p>
-    </a>
-  </article>
-
-  <!-- 04: CONTROL PANEL REDESIGN (LIVE LOOPING VIDEO COVER) -->
+  <!-- 03: CONTROL PANEL REDESIGN (LIVE LOOPING VIDEO COVER) -->
   <article class="home-case">
     <a class="home-case-link" href="#admin">
       <div class="cover cover-admin">
@@ -3099,14 +3083,14 @@ const viewHome = () => `
         </div>
       </div>
       <div class="eyebrow">
-        <span class="eyebrow-left"><span class="eyebrow-idx">04</span><span>Эквио · панель управления, прототипы с помощью ИИ</span></span>
+        <span class="eyebrow-left"><span class="eyebrow-idx">03</span><span>Эквио · панель управления, прототипы с помощью ИИ</span></span>
       </div>
       <h2 class="card-h">Панель управления: проверка редизайна и фильтров в коде до разработки</h2>
       <p class="prose">Собрал с помощью ИИ два интерактивных прототипа, прогнал через внутренних администраторов и на данных отсёк спорную переделку фильтров до старта фронтенда.</p>
     </a>
   </article>
 
-  <!-- 05: WOLFKIT (LIVE MACRO FIGMA PREVIEW VIDEO) -->
+  <!-- 04: WOLFKIT (LIVE MACRO FIGMA PREVIEW VIDEO) -->
   <article class="home-case">
     <a class="home-case-link" href="#ds">
       <div class="cover cover-ds">
@@ -3120,13 +3104,29 @@ const viewHome = () => `
       <div class="eyebrow">
         <span class="eyebrow-left">
           <img class="eyebrow-ic" src="assets/icons/wolfkit-logo.png" alt="" width="18" height="18" loading="lazy" decoding="async"/>
-          <span class="eyebrow-idx">05</span>
+          <span class="eyebrow-idx">04</span>
           <span>WolfKit · соавтор · Figma</span>
         </span>
         <span>60+ компонентов · 9 категорий</span>
       </div>
       <h2 class="card-h">WolfKit и дизайн-система Эквио: архитектура библиотеки и перенос в продукт</h2>
       <p class="prose">Вместе с коллегой собрал библиотеку на 60+ компонентов для сложных B2B-интерфейсов, а её структуру и подходы перенёс в дизайн-систему Эквио.</p>
+    </a>
+  </article>
+
+  <!-- 05: TRAJECTORIES (REAL LEARNING PATH PAGE COVER) -->
+  <article class="home-case">
+    <a class="home-case-link" href="#paths">
+      <div class="cover cover-ekvio">
+        <span class="corner-arrow" aria-hidden="true"><svg class="ic-arr" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></span>
+        <img class="ek-web" src="assets/cases/paths/paths-adapt-1440-hq.webp" alt="Страница траектории обучения Эквио: обложка, описание, кнопка старта и список программ обучения" width="1280" height="768" loading="lazy" decoding="async"/>
+      </div>
+      <div class="eyebrow">
+        <span class="eyebrow-left"><span class="eyebrow-idx">05</span><span>Эквио · панель управления, веб, iOS, Android</span></span>
+        <span>Смешанное обучение</span>
+      </div>
+      <h2 class="card-h">Траектории обучения: курсы, практика и встречи в одном маршруте</h2>
+      <p class="prose">Перевёл конструктор с громоздкой блок-схемы на простую таблицу, продумал режимы прохождения и объединил в одном маршруте курсы, вебинары, задания и аудиты.</p>
     </a>
   </article>
 
@@ -3470,7 +3470,7 @@ const viewWeb = () => `
 
       <a class="cross-card" href="#ds">
         <div>
-          <small>Кейс 05 · Дизайн-система</small>
+          <small>Кейс 04 · Дизайн-система</small>
           <b>Кейс про дизайн-систему: архитектура, палитра, иконки и перенос в продукт</b>
           <span class="cross-sub">Отдельно разобрал, как собирали библиотеку WolfKit и как я перенёс этот опыт в дизайн-систему Эквио.</span>
         </div>
@@ -3541,7 +3541,7 @@ const viewWeb = () => `
 const viewPaths = () => `
   <section class="case-head">
     <div class="eyebrow">
-      <span class="eyebrow-left"><span class="eyebrow-idx">03</span><span>Эквио · веб, iOS, Android, панель управления</span></span>
+      <span class="eyebrow-left"><span class="eyebrow-idx">05</span><span>Эквио · веб, iOS, Android, панель управления</span></span>
     </div>
     <h1>Траектории обучения: от таблицы до смешанных маршрутов</h1>
     <p class="prose">Раньше компании назначали новичкам десятки курсов, тестов и заданий по отдельности — сотрудники путались в порядке прохождения, а HR не видел общую картину адаптации. Для этого в Эквио появился конструктор пошаговых маршрутов обучения.</p>
@@ -3726,7 +3726,7 @@ const viewPaths = () => `
 const viewAdmin = () => `
   <section class="case-head">
     <div class="eyebrow">
-      <span class="eyebrow-left"><span class="eyebrow-idx">04</span><span>Эквио · панель управления, прототипы с помощью ИИ</span></span>
+      <span class="eyebrow-left"><span class="eyebrow-idx">03</span><span>Эквио · панель управления, прототипы с помощью ИИ</span></span>
     </div>
     <h1>Панель управления Эквио: проверка редизайна и фильтров на интерактивных прототипах</h1>
     <p class="prose">Панель управления Эквио нужна HR-специалистам и администраторам: через неё они загружают курсы, назначают обучение и выгружают отчёты по тысячам сотрудников. Перед запуском редизайна и переделкой фильтров я собрал с помощью ИИ два интерактивных прототипа и быстро проверил спорные решения на внутренних администраторах Эквио.</p>
@@ -3841,7 +3841,7 @@ const viewAdmin = () => `
 const viewDS = () => `
   <section class="case-head">
     <div class="eyebrow">
-      <span class="eyebrow-left"><span class="eyebrow-idx">05</span><span>WolfKit · соавтор · Figma</span></span>
+      <span class="eyebrow-left"><span class="eyebrow-idx">04</span><span>WolfKit · соавтор · Figma</span></span>
     </div>
     <h1>WolfKit: собрали библиотеку для Figma, а подход я перенёс в Эквио</h1>
     <p class="prose">Вдвоём с коллегой-дизайнером Алексеем мы решили сделать большую библиотеку компонентов для Figma под сложные B2B-продукты. Он взял на себя иконки, сайт и продвижение, а я отвечал за структуру, стили и основные компоненты.</p>
