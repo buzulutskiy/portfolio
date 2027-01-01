@@ -2739,7 +2739,7 @@ const CASES = [
 const ctaPairHTML = `
   <div class="cta-pair">
     <a class="cta-eq" href="https://t.me/Buzulutskiy" target="_blank" rel="noopener">Telegram</a>
-    <a class="cta-eq" href="assets/anton-buzulutskiy-cv-2027.pdf?v=20270101b" target="_blank" rel="noopener">CV PDF</a>
+    <a class="cta-eq" href="assets/anton-buzulutskiy-cv-2027.pdf?v=20270101c" target="_blank" rel="noopener">CV PDF</a>
   </div>
 `;
 
@@ -4426,6 +4426,8 @@ const initHoverPrefetch = () => {
 const RU_SHORT_PRE = /(^|[\s(«„"\u00A0])(а|в|во|и|к|ко|о|об|с|со|у|я|но|не|ни|на|по|за|из|от|до|их|её|ей|им|мы|вы|он|же|ли|бы|то|да|ну|под|над|при|про|для|без|или|как|что|где|все|всё|так|уже|ещё|его|ему|чем|кто|это)\s+/giu;
 const RU_NUM_BIND = /(\d+[+%]?)\s+([А-Яа-яЁёA-Za-z])/g;
 const RU_PARTICLE_END = /\s+(ли|же|бы)(?=[.,!?;:»)]|$)/giu;
+const RU_HYPHEN_WORD = /\S+-\S+/g;
+const URL_LIKE = /:\/\/|@|\.(ru|com|io|org|net|pdf|html|webp|png|jpg|mp4)\b/i;
 
 const fixRuTypography = (txt) => {
   if (!txt || !/[А-Яа-яЁё]/.test(txt)) return txt;
@@ -4435,6 +4437,8 @@ const fixRuTypography = (txt) => {
   out = out.replace(RU_SHORT_PRE, '$1$2\u00A0');
   out = out.replace(RU_NUM_BIND, '$1\u00A0$2');
   out = out.replace(RU_PARTICLE_END, '\u00A0$1');
+  out = out.replace(/\biOS\s+и\s+Android\b/g, 'iOS\u00A0и\u00A0Android');
+  out = out.replace(RU_HYPHEN_WORD, (w) => URL_LIKE.test(w) ? w : w.replace(/([A-Za-zА-Яа-яЁё0-9])-([A-Za-zА-Яа-яЁё0-9])/g, '$1\u2011$2'));
   return out;
 };
 
@@ -4524,7 +4528,7 @@ document.addEventListener('click', (e) => {
   lbImg.onload = () => { lbImg.style.opacity = '1'; };
   lbImg.src = src;
   lbImg.alt = img?.alt || '';
-  lbCap.textContent = img?.alt || '';
+  lbCap.textContent = fixRuTypography(img?.alt || '');
   document.body.classList.add('lb-open');
   if (!lb.open) lb.showModal();
   if (lbImg.complete && lbImg.naturalWidth > 0) lbImg.style.opacity = '1';
